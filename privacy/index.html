@@ -4,9 +4,9 @@
   Store name "Çuf Çuf Train Blast" (Docs/Decisions.md #10); in-game name "Çuf Çuf".
   Source/review copies with file references: Docs/Release/PrivacyPolicy_tr.md, PrivacyPolicy_en.md.
   BEFORE PUBLISHING:
-   1. Replace December 28, 2026 (2 places: EN + TR) with the effective date.
+   1. Effective date: December 31, 2026 (EN) / 31 Aralık 2026 (TR) — cloud save (Play Games Saved Games) added.
    2. Children section (§8) = Option A (13+), decided 2026-12-28.
-   3. The Firebase section is commented out below; publish it only in the release that adds Firebase.
+   3. Firebase Analytics + Crashlytics section (5.5) is published (in the game since build 2).
   Single file, no external CSS/JS/fonts.
 -->
 <html lang="en">
@@ -87,7 +87,7 @@
 
 <section class="policy" id="en" lang="en">
   <h2>Privacy Policy</h2>
-  <p class="meta">Effective date: December 28, 2026<br>
+  <p class="meta">Effective date: December 31, 2026<br>
   App: Çuf Çuf Train Blast (Android, <code>com.parimgames.cufcuf</code>) · Publisher: Parim Games · Contact: <a href="mailto:parimgamesofficial@gmail.com">parimgamesofficial@gmail.com</a></p>
 
   <p>This policy explains what information is processed while you play Çuf Çuf Train Blast (shown in the game as
@@ -97,14 +97,17 @@
 
   <h3>1. In short</h3>
   <ul>
-    <li>We do not ask you to create an account; <strong>we</strong> do not collect your name, e-mail, phone number or location.</li>
-    <li>Your game progress (levels, stars, coins, lives, settings) is stored <strong>only on your device</strong>.</li>
+    <li>We do not ask you to create an account; <strong>we</strong> do not collect your name, e-mail, phone number or precise location.</li>
+    <li>To improve the game, usage statistics and crash reports are collected with Firebase; the advertising ID is not collected (see section 5.5).</li>
+    <li>Your game progress (levels, stars, coins, lives, settings) is stored on your device. If you are signed in to
+    Google Play Games, a copy is backed up to <strong>your own Google account</strong> (see section 5.3).</li>
     <li>The game shows ads (Google AdMob). Google processes device information such as the advertising ID.</li>
     <li>In-app purchases are made through Google Play; we never see your payment details.</li>
   </ul>
 
   <h3>2. Information stored on your device</h3>
-  <p>The following is kept in the game's private storage on your device and is not sent to us:</p>
+  <p>The following is kept in the game's private storage on your device and is not sent to us (if you are signed in to
+  Play Games, a copy is backed up to your Google account, see section 5.3):</p>
   <ul>
     <li>Game progress and wallet: level records, stars, best score, coin balance, boosters, life timer.</li>
     <li>Settings: animation speed, theme, last level, whether the tutorial was shown.</li>
@@ -115,7 +118,7 @@
   <h3>3. Permissions</h3>
   <div class="table-wrap"><table>
     <tr><th>Permission</th><th>Why</th></tr>
-    <tr><td>Internet, network state</td><td>Loading ads, making purchases</td></tr>
+    <tr><td>Internet, network state</td><td>Loading ads, making purchases, cloud save</td></tr>
     <tr><td>Advertising ID (<code>AD_ID</code>)</td><td>Showing and measuring ads (see section 4)</td></tr>
     <tr><td>Google Play billing</td><td>In-app purchases</td></tr>
   </table></div>
@@ -151,22 +154,45 @@
   the device to deliver the product. The purchase library we use (Unity In-App Purchasing, by Unity Technologies)
   connects the game to Google Play Billing and may process the technical data needed for this, such as device/app
   identifiers and purchase receipts.</p>
-  <h4>5.3 Google Play Games Services</h4>
-  <p>When enabled, you may sign in with your Play Games account (for example for a leaderboard). In that case Google
-  processes your Play Games player ID and player name. You can manage your Play Games profile in the Google Play Games app.</p>
-  <!-- FIREBASE: publish only in the release that adds Firebase Analytics + Crashlytics (see PrivacyPolicy_en.md §5.5).
-  <h4>Firebase Analytics and Firebase Crashlytics (Google LLC)</h4>
-  <p>Analytics: in-game events (such as level start/end, coins earned/spent, booster use), app instance ID, device
-  model, OS version, language and country (from IP), session length — to understand game balance and usage.
-  Crashlytics: crash logs, device and app state, installation ID — to fix bugs.
-  Policy: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></p>
-  -->
+  <h4>5.3 Google Play Games Services and cloud save</h4>
+  <p>The game tries to sign you in with your Play Games account (on Android this is usually automatic). Signing in is
+  optional; the game works without it. When you are signed in, Google processes your Play Games player ID and player
+  name. You can manage your Play Games profile in the Google Play Games app.</p>
+  <p><strong>Cloud save (Play Games Saved Games):</strong> when you are signed in, the game backs up a copy of your
+  progress to the Saved Games area of your own Google Play Games account. Google stores this data with your account in
+  the app data section of Google Drive; we have no access to your other Drive files. This way your progress comes back
+  when you reinstall the game or move to a new phone.</p>
+  <ul>
+    <li>The backup contains game data only: level records (stars, best score, number of attempts), coin balance and coin
+    transaction history, boosters, lives, the "No ads" flag, purchase records (product and transaction ID; no payment
+    details) and tutorial status.</li>
+    <li>Your name, e-mail address or location are not added to the backup.</li>
+    <li>We do not keep the backup on our own servers and do not access it outside the game; only the game reads and
+    writes it with your account.</li>
+    <li>If you are not signed in, your progress stays only on your device.</li>
+  </ul>
   <h4>5.4 Google Play and Android</h4>
   <p>When you install apps from Google Play, Google may, depending on your device settings, collect technical
   information such as crash reports and performance data and share aggregated statistics with developers in the
   Google Play Console.</p>
-  <p>No analytics, crash reporting or advertising service other than those listed is currently used. If one is added,
-  this policy will be updated.</p>
+  <h4>5.5 Firebase Analytics and Firebase Crashlytics (Google LLC)</h4>
+  <p>We use Google's Firebase services to understand game balance and fix bugs.</p>
+  <ul>
+    <li><strong>Analytics:</strong> in-game events (level start and end, coins earned and spent, lives spent, booster use,
+    continues), Firebase's automatic session events, app instance ID (a random Firebase ID), device model, OS version,
+    language and approximate location derived from the IP address (country/region), session length.</li>
+    <li><strong>The advertising ID is not collected</strong> and the Android ID (SSAID) is not used. Analytics data is not
+    used for ad personalization.</li>
+    <li><strong>Crashlytics:</strong> if the game crashes, a crash log (stack trace), device and app state and the
+    Crashlytics installation ID are sent, so we can find and fix the bug.</li>
+    <li>This data is not linked to your name or e-mail address. We only see aggregated statistics and crash reports in
+    the Firebase console.</li>
+    <li>Retention: Analytics data according to the Google Analytics retention setting (at most 14 months); Crashlytics
+    crash logs for 90 days.</li>
+  </ul>
+  <p>Policy: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></p>
+  <p>No analytics, crash reporting or advertising service other than those listed above (AdMob, Play Billing / Unity IAP,
+  Play Games Services, Firebase Analytics and Crashlytics) is currently used. If one is added, this policy will be updated.</p>
 
   <h3>6. What we do not do</h3>
   <ul>
@@ -180,8 +206,13 @@
   <ul>
     <li><strong>Game progress:</strong> uninstall the game or clear its storage (Settings &gt; Apps &gt; Çuf Çuf &gt; Storage &gt; Clear data).</li>
     <li><strong>Advertising data:</strong> Google's <a href="https://policies.google.com/technologies/retention">retention periods</a> apply; reset or delete your advertising ID in Android settings and change your ad consent with <em>Settings &gt; Privacy options</em> in the game.</li>
-    <li><strong>Play Games data</strong> (when enabled): manage or delete it in the Google Play Games app or your Google account.</li>
-    <li>For any other request, e-mail <a href="mailto:parimgamesofficial@gmail.com">parimgamesofficial@gmail.com</a>. Because we hold no player data on our own servers, we will point you to the right place to remove data held by Google or Unity.</li>
+    <li><strong>Play Games data and cloud save:</strong> you can delete this game's data or your Play Games profile in the
+    settings of the Google Play Games app, and manage it in your Google account. If the cloud save is deleted, your
+    progress stays only on your device. For help with these steps, e-mail
+    <a href="mailto:parimgamesofficial@gmail.com">parimgamesofficial@gmail.com</a>.</li>
+    <li><strong>Firebase data:</strong> deleted when its retention period ends (see section 5.5). Uninstalling the game or
+    clearing its data creates a new app instance ID; earlier records are no longer linked to you.</li>
+    <li>For any other request, e-mail <a href="mailto:parimgamesofficial@gmail.com">parimgamesofficial@gmail.com</a>. Because we have no game servers of our own, we answer with the tools of the relevant service (Google, Firebase or Unity) and help you with the steps.</li>
   </ul>
 
   <h3>8. Children</h3>
@@ -202,7 +233,8 @@
     <tr><th>Service</th><th>Used for</th><th>Privacy policy</th></tr>
     <tr><td>Google AdMob / User Messaging Platform</td><td>Ads and ad consent</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
     <tr><td>Google Play Billing</td><td>Purchases</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
-    <tr><td>Google Play Games Services</td><td>Sign-in, leaderboard (when enabled)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+    <tr><td>Google Play Games Services</td><td>Sign-in, cloud save, leaderboard (when enabled)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+    <tr><td>Firebase Analytics, Firebase Crashlytics</td><td>Usage statistics, crash reports</td><td><a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></td></tr>
     <tr><td>Unity In-App Purchasing</td><td>Connecting purchases to Google Play</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
   </table></div>
 
@@ -216,7 +248,7 @@
 
 <section class="policy" id="tr" lang="tr">
   <h2>Gizlilik Politikası</h2>
-  <p class="meta">Yürürlük tarihi: 28 Aralık 2026<br>
+  <p class="meta">Yürürlük tarihi: 31 Aralık 2026<br>
   Uygulama: Çuf Çuf Train Blast (Android, <code>com.parimgames.cufcuf</code>) · Yayıncı: Parim Games · İletişim: <a href="mailto:parimgamesofficial@gmail.com">parimgamesofficial@gmail.com</a></p>
 
   <p>Bu politika, Çuf Çuf Train Blast oyununu (oyun içinde "Çuf Çuf"; "oyun", "biz") oynarken hangi bilgilerin
@@ -226,14 +258,17 @@
 
   <h3>1. Kısaca</h3>
   <ul>
-    <li>Hesap açmanı istemiyoruz; adını, e-postanı, telefon numaranı veya konumunu <strong>biz</strong> toplamıyoruz.</li>
-    <li>Oyun ilerlemen (bölümler, yıldızlar, jetonlar, canlar, ayarlar) <strong>yalnızca cihazında</strong> saklanır.</li>
+    <li>Hesap açmanı istemiyoruz; adını, e-postanı, telefon numaranı veya kesin konumunu <strong>biz</strong> toplamıyoruz.</li>
+    <li>Oyunu geliştirmek için Firebase ile kullanım istatistikleri ve çökme raporları toplanır; reklam kimliği toplanmaz (bkz. 5.5).</li>
+    <li>Oyun ilerlemen (bölümler, yıldızlar, jetonlar, canlar, ayarlar) cihazında saklanır. Google Play Games'e giriş
+    yaptıysan bir kopyası <strong>kendi Google hesabına</strong> yedeklenir (bkz. 5.3).</li>
     <li>Oyunda reklam vardır (Google AdMob). Google, reklam kimliği gibi cihaz bilgilerini işler.</li>
     <li>Uygulama içi satın almalar Google Play üzerinden yapılır; ödeme bilgilerini biz görmeyiz.</li>
   </ul>
 
   <h3>2. Cihazında saklanan bilgiler</h3>
-  <p>Aşağıdakiler cihazında, oyunun özel depolama alanında tutulur ve bize gönderilmez:</p>
+  <p>Aşağıdakiler cihazında, oyunun özel depolama alanında tutulur ve bize gönderilmez (Play Games'e giriş yaptıysan
+  bir kopyası Google hesabına yedeklenir, bkz. 5.3):</p>
   <ul>
     <li>Oyun ilerlemesi ve cüzdan: bölüm kayıtları, yıldızlar, en iyi puan, jeton bakiyesi, jokerler, can sayacı.</li>
     <li>Ayarlar: animasyon hızı, tema, son bölüm, öğreticinin gösterilip gösterilmediği.</li>
@@ -244,7 +279,7 @@
   <h3>3. İzinler</h3>
   <div class="table-wrap"><table>
     <tr><th>İzin</th><th>Neden</th></tr>
-    <tr><td>İnternet, ağ durumu</td><td>Reklam yüklemek, satın alma yapmak</td></tr>
+    <tr><td>İnternet, ağ durumu</td><td>Reklam yüklemek, satın alma yapmak, bulut kaydı</td></tr>
     <tr><td>Reklam kimliği (<code>AD_ID</code>)</td><td>Reklam göstermek ve ölçmek (bkz. 4. bölüm)</td></tr>
     <tr><td>Google Play faturalandırma</td><td>Uygulama içi satın alma</td></tr>
   </table></div>
@@ -279,21 +314,43 @@
   yalnız satın alma onayını (ürün ve işlem kimliği) alır ve ürünü teslim etmek için işlem kimliğini cihazda saklar.
   Kullandığımız satın alma kitaplığı (Unity In-App Purchasing, Unity Technologies) oyunu Google Play Faturalandırma'ya
   bağlar ve bunun için gereken teknik verileri (cihaz/uygulama kimlikleri, satın alma makbuzu gibi) işleyebilir.</p>
-  <h4>5.3 Google Play Oyun Hizmetleri</h4>
-  <p>Etkinleştirildiğinde Play Games hesabınla giriş yapabilirsin (ör. liderlik tablosu için). Bu durumda Google, Play
-  Games oyuncu kimliğini ve oyuncu adını işler. Play Games profilini Google Play Games uygulamasından yönetebilirsin.</p>
-  <!-- FIREBASE: yalnız Firebase Analytics + Crashlytics'i ekleyen sürümde yayınla (bkz. PrivacyPolicy_tr.md §5.5).
-  <h4>Firebase Analytics ve Firebase Crashlytics (Google LLC)</h4>
-  <p>Analytics: oyun içi olaylar (bölüm başlangıcı/bitişi, kazanılan/harcanan jeton, joker kullanımı gibi), uygulama
-  örneği kimliği, cihaz modeli, işletim sistemi sürümü, dil ve ülke (IP'den), oturum süresi — oyun dengesini ve
-  kullanımını anlamak için. Crashlytics: çökme kayıtları, cihaz ve uygulama durumu, kurulum kimliği — hataları
-  düzeltmek için. Politika: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></p>
-  -->
+  <h4>5.3 Google Play Oyun Hizmetleri ve bulut kaydı</h4>
+  <p>Oyun, Play Games hesabınla giriş yapmayı dener (Android'de genellikle otomatik olur). Giriş isteğe bağlıdır; oyun
+  girişsiz de çalışır. Giriş yaptığında Google, Play Games oyuncu kimliğini ve oyuncu adını işler. Play Games profilini
+  Google Play Games uygulamasından yönetebilirsin.</p>
+  <p><strong>Bulut kaydı (Play Games Kayıtlı Oyunlar):</strong> giriş yaptıysan oyun, ilerlemenin bir kopyasını kendi
+  Google Play Games hesabındaki Kayıtlı Oyunlar alanına yedekler. Google bu veriyi hesabına bağlı olarak Google Drive'ın
+  uygulama verisi bölümünde saklar; Drive'daki diğer dosyalarına erişmeyiz. Böylece oyunu yeniden kurduğunda veya yeni
+  bir telefonda ilerlemen geri gelir.</p>
+  <ul>
+    <li>Yedekte yalnız oyun verisi bulunur: bölüm kayıtları (yıldız, en iyi puan, deneme sayısı), jeton bakiyesi ve jeton
+    işlem geçmişi, jokerler, can durumu, "Reklamsız" bayrağı, satın alma kayıtları (ürün ve işlem kimliği; ödeme bilgisi
+    yok) ve öğretici durumu.</li>
+    <li>Adın, e-posta adresin veya konumun bu yedeğe eklenmez.</li>
+    <li>Yedeği kendi sunucumuzda tutmayız ve oyun dışında ona erişmeyiz; yalnız oyun, senin hesabınla okur ve yazar.</li>
+    <li>Giriş yapmadıysan ilerlemen yalnız cihazında kalır.</li>
+  </ul>
   <h4>5.4 Google Play ve Android</h4>
   <p>Google Play'den uygulama yüklediğinde Google, cihaz ayarlarına bağlı olarak çökme raporu ve performans verisi gibi
   teknik bilgiler toplayabilir ve geliştiricilerle Google Play Console'da toplu istatistik olarak paylaşabilir.</p>
-  <p>Bu listede olmayan bir analitik, çökme raporlama veya reklam hizmeti şu an kullanılmıyor. Eklenirse bu politika
-  güncellenir.</p>
+  <h4>5.5 Firebase Analytics ve Firebase Crashlytics (Google LLC)</h4>
+  <p>Oyunun dengesini anlamak ve hataları düzeltmek için Google'ın Firebase hizmetlerini kullanırız.</p>
+  <ul>
+    <li><strong>Analytics:</strong> oyun içi olaylar (bölüm başlangıcı ve bitişi, jeton kazanma ve harcama, can harcama,
+    joker kullanımı, devam), Firebase'in otomatik oturum olayları, uygulama örneği kimliği (Firebase'in rastgele kimliği),
+    cihaz modeli, işletim sistemi sürümü, dil ve IP adresinden çıkarılan yaklaşık konum (ülke/bölge), oturum süresi.</li>
+    <li><strong>Reklam kimliği toplanmaz</strong> ve Android kimliği (SSAID) kullanılmaz. Analytics verileri reklam
+    kişiselleştirmesi için kullanılmaz.</li>
+    <li><strong>Crashlytics:</strong> oyun çökerse çökme kaydı (yığın izi), cihaz ve uygulama durumu ile Crashlytics kurulum
+    kimliği gönderilir; böylece hatayı bulup düzeltiriz.</li>
+    <li>Bu veriler adınla veya e-postanla ilişkilendirilmez. Biz yalnız Firebase konsolunda toplu istatistikleri ve çökme
+    raporlarını görürüz.</li>
+    <li>Saklama: Analytics verileri Google Analytics saklama ayarına göre (en çok 14 ay), Crashlytics çökme kayıtları 90 gün
+    tutulur.</li>
+  </ul>
+  <p>Politika: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></p>
+  <p>Yukarıda sayılanlar (AdMob, Play Faturalandırma / Unity IAP, Play Oyun Hizmetleri, Firebase Analytics ve Crashlytics)
+  dışında bir analitik, çökme raporlama veya reklam hizmeti şu an kullanılmıyor. Eklenirse bu politika güncellenir.</p>
 
   <h3>6. Yapmadıklarımız</h3>
   <ul>
@@ -307,8 +364,13 @@
   <ul>
     <li><strong>Oyun ilerlemesi:</strong> oyunu kaldır veya depolamasını temizle (Ayarlar &gt; Uygulamalar &gt; Çuf Çuf &gt; Depolama &gt; Verileri temizle).</li>
     <li><strong>Reklam verileri:</strong> Google'ın <a href="https://policies.google.com/technologies/retention">saklama süreleri</a> geçerlidir; reklam kimliğini Android ayarlarından sıfırla veya sil, reklam iznini oyundaki <em>Ayarlar &gt; Gizlilik seçenekleri</em> ile değiştir.</li>
-    <li><strong>Play Games verileri</strong> (etkinleştirildiğinde): Google Play Games uygulamasından veya Google hesabından yönet ya da sil.</li>
-    <li>Diğer her talep için <a href="mailto:parimgamesofficial@gmail.com">parimgamesofficial@gmail.com</a> adresine yaz. Kendi sunucularımızda oyuncu verisi tutmadığımız için, Google veya Unity'de tutulan verileri silmen için seni doğru yere yönlendiririz.</li>
+    <li><strong>Play Games verileri ve bulut kaydı:</strong> Google Play Games uygulamasının ayarlarından bu oyunun
+    verilerini ya da Play Games profilini silebilir, Google hesabından yönetebilirsin. Bulut kaydı silinirse ilerlemen
+    yalnız cihazında kalır. Adımlarda yardım için <a href="mailto:parimgamesofficial@gmail.com">parimgamesofficial@gmail.com</a>
+    adresine yaz.</li>
+    <li><strong>Firebase verileri:</strong> saklama süresi dolunca silinir (bkz. 5.5). Oyunu kaldırmak ya da verilerini
+    temizlemek yeni bir uygulama örneği kimliği oluşturur; eski kayıtlar sana bağlanmaz.</li>
+    <li>Diğer her talep için <a href="mailto:parimgamesofficial@gmail.com">parimgamesofficial@gmail.com</a> adresine yaz. Kendi oyun sunucumuz olmadığından talebini ilgili hizmetin (Google, Firebase veya Unity) araçlarıyla yanıtlar, adımlarda yardım ederiz.</li>
   </ul>
 
   <h3>8. Çocuklar</h3>
@@ -329,7 +391,8 @@
     <tr><th>Hizmet</th><th>Kullanım</th><th>Gizlilik politikası</th></tr>
     <tr><td>Google AdMob / User Messaging Platform</td><td>Reklamlar ve reklam izni</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
     <tr><td>Google Play Faturalandırma</td><td>Satın almalar</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
-    <tr><td>Google Play Oyun Hizmetleri</td><td>Giriş, liderlik tablosu (etkinleştirildiğinde)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+    <tr><td>Google Play Oyun Hizmetleri</td><td>Giriş, bulut kaydı, liderlik tablosu (etkinleştirildiğinde)</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+    <tr><td>Firebase Analytics, Firebase Crashlytics</td><td>Kullanım istatistikleri, çökme raporları</td><td><a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></td></tr>
     <tr><td>Unity In-App Purchasing</td><td>Satın almaları Google Play'e bağlama</td><td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td></tr>
   </table></div>
 
